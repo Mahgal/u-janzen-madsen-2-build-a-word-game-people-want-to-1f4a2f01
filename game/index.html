@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomword — Grow a Word</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Bloomword: insert one letter at a time to grow a real word to seven letters">
+  <header id="topbar">
+    <div id="brand">BLOOMWORD</div>
+    <div id="hud">
+      <span class="hud-item">Score <strong id="hud-score">0</strong></span>
+      <span class="hud-item">Best <strong id="hud-best">0</strong></span>
+      <span class="hud-item" id="hud-hearts" aria-label="Hearts left"></span>
+    </div>
+  </header>
+
+  <section id="screen-howto" class="screen">
+    <h1>Grow a word.<br>Make it bloom.</h1>
+    <p class="tagline">Most word games shrink, guess or scramble. Bloomword grows:
+      insert <em>one letter</em> into your word to make a new real word, again and again,
+      until it reaches seven letters and blooms.</p>
+    <div id="example" aria-label="Example: CAT grows to CART, then to CARAT">
+      <div class="example-row"><span class="tile">C</span><span class="tile">A</span><span class="tile">T</span><span class="example-note">seed word</span></div>
+      <div class="example-row"><span class="tile">C</span><span class="tile">A</span><span class="tile grown">R</span><span class="tile">T</span><span class="example-note">insert R → CART</span></div>
+      <div class="example-row"><span class="tile">C</span><span class="tile">A</span><span class="tile">R</span><span class="tile grown">A</span><span class="tile">T</span><span class="example-note">insert A → CARAT</span></div>
+    </div>
+    <ul id="rules">
+      <li><strong>Pick a pollen letter</strong> (click it, or press 1–3).</li>
+      <li><strong>Pick a gap</strong> in your word (click a gap, or ← → then Enter) to insert it.</li>
+      <li>A real word grows and scores. A non-word costs one of your <strong>3 hearts</strong>.</li>
+      <li>Reach <strong>7 letters</strong> to bloom. Beware dead ends: some words cannot grow further.</li>
+    </ul>
+    <button id="start-button" type="button">Start growing</button>
+    <p class="controls-line">Mouse or keyboard · R restarts · No timer — think like a gardener</p>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <div id="growth-row">
+      <div id="petals" aria-label="Growth toward seven letters"></div>
+      <div id="growth-label">3 / 7 letters</div>
+    </div>
+    <div id="word-row" aria-label="Your word"></div>
+    <p id="feedback" role="status" aria-live="polite">Pick a pollen letter, then pick a gap.</p>
+    <div id="pollen-row" aria-label="Pollen letters"></div>
+    <div id="play-meta">
+      <span id="ways">Ways to grow: –</span>
+      <span id="streak">Streak: 0</span>
+      <button id="restart-button" type="button">New seed (R)</button>
+    </div>
+    <div id="chain-box">
+      <div id="chain-title">Your growth so far</div>
+      <div id="chain"></div>
+    </div>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <div id="end-flower" aria-hidden="true"></div>
+    <h1 id="end-title">Bloom!</h1>
+    <p id="end-line"></p>
+    <div id="end-word"></div>
+    <div id="end-chain"></div>
+    <p id="end-score"></p>
+    <button id="again-button" type="button">Grow another word</button>
+    <p class="controls-line">Press R or Enter to play again</p>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
